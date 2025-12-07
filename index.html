@@ -1,0 +1,127 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUMBER SYSTEM CONVERTER</title>
+    <link rel="stylesheet" href="stylesheet.css">
+    </head>
+    <body>
+        
+      <div class="logo"></div>
+    <video autoplay muted loop id="bgVideo">
+        <source src="bck2.mp4" type="video/mp4">
+    </video>
+    
+    <audio id="bgMusic" loop>
+        <source src="hellom.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div class="modal-bg" id="welcomeModal">
+        <div class="modal-box">
+            <h3>NOTE!</h3>
+            <p>TRIAL NO CONVERTER YET!</p>
+            <button onclick="closeModal()">OK</button>
+        </div>
+    </div>
+    
+    
+    <div class="phone-frame">
+        <h2>Number System Converter</h2>
+        <input type="text" id="nicknameInput" placeholder="Type here...">
+        <div id="nicknameWarning">Please enter a nickname!</div>
+    
+        <button onclick="setMode('light')">White? </button>
+        
+            <p style="text-align: center; color: white;">Or</p>
+            
+            
+        
+        
+        <button onclick="setMode('dark')">Black? </button>
+    
+        <button onclick="toggleMusic()" id="musicBtn">Music On</button>
+    
+        <button onclick="goNext()">Go Convert</button>
+        
+        <div class="footer">
+        THIS IS A PROJECT 2025•
+    </div>
+        
+    </div>
+    
+    
+    
+    <script>
+    let audio = document.getElementById("bgMusic");
+    
+    window.onload = function() {
+        document.getElementById("welcomeModal").style.display = "flex";
+        audio.volume = 0.5;
+        audio.play().catch(function() {
+            document.body.addEventListener("click", function() {
+                audio.play();
+            }, { once: true });
+        });
+    
+        let savedMusic = localStorage.getItem("musicState");
+        let btn = document.getElementById("musicBtn");
+    
+        if (savedMusic === "off") {
+            audio.pause();
+            btn.textContent = "Music Off";
+        } else {
+            audio.play();
+            btn.textContent = "Music On";
+        }
+    };
+    
+    function closeModal() {
+        document.getElementById("welcomeModal").style.display = "none";
+    }
+    
+    function goNext() {
+        let name = document.getElementById("nicknameInput").value.trim();
+        let warning = document.getElementById("nicknameWarning");
+    
+        if (name === "") {
+            warning.style.display = "block";
+        } else {
+            warning.style.display = "none";
+            localStorage.setItem("nickname", name);
+            window.location.href = "se.html";
+        }
+    }
+    
+    function setMode(mode) {
+        if (mode === "dark") {
+            document.body.classList.add("dark");
+            localStorage.setItem("mode", "dark");
+        } else {
+            document.body.classList.remove("dark");
+            localStorage.setItem("mode", "light");
+        }
+    }
+    
+    if (localStorage.getItem("mode") === "dark") {
+        document.body.classList.add("dark");
+    }
+    
+    function toggleMusic() {
+        let btn = document.getElementById("musicBtn");
+    
+        if (audio.paused) {
+            audio.play();
+            btn.textContent = "Music On";
+            localStorage.setItem("musicState", "on");
+        } else {
+            audio.pause();
+            btn.textContent = "Music Off";
+            localStorage.setItem("musicState", "off");
+        }
+    }
+    </script>
+    
+    
+    </body>
+    </html>

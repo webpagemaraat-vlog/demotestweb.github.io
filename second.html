@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUMBER SYSTEM CONVERTER</title>
+<link rel="stylesheet" href="stylesheet.c">
+</head>
+<body>
+    
+<div class="logo"></div>
+
+<video id="bgVideo" autoplay muted loop>
+    <source src="bck2.mp4" type="video/mp4">
+</video>
+
+<audio id="bgMusic" loop>
+    <source src="hello2.mp3" type="audio/mpeg">
+</audio>
+
+<div class="topbar">
+    <button class="topbtn" onclick="window.location.href='index.html'">Back</button>
+</div>
+
+<div class="phone-frame">
+    <div class="header"><h1>Converter</h1></div>
+    <div class="nickname">Hello, <span id="nicknameText"></span></div>
+
+    <label>From:</label>
+    <div class="simple-box">Binary</div>
+
+    <label>Enter Value:</label>
+    <input type="text" class="input" placeholder="Type value...">
+
+    <label>To:</label>
+    <select class="select-box">
+        <option>Binary</option>
+        <option>Decimal</option>
+        <option>Octal</option>
+        <option>Hexadecimal</option>
+    </select>
+
+    <button class="convert-btn">Convert</button>
+
+    <div class="answer">Answer...</div>
+</div>
+
+<script>
+let video = document.getElementById("bgVideo");
+let audio = document.getElementById("bgMusic");
+audio.volume = 0.4;
+
+function showNickname() {
+    let n = localStorage.getItem("nickname") || "User";
+    document.getElementById("nicknameText").textContent = n;
+}
+
+function applyMode() {
+    if (localStorage.getItem("mode") === "dark") {
+        document.body.classList.add("dark");
+    }
+}
+
+function continueMedia() {
+    let vt = localStorage.getItem("videoTime");
+    let at = localStorage.getItem("audioTime");
+    let m = localStorage.getItem("musicState") || "on";
+
+    if (vt) video.currentTime = parseFloat(vt);
+    if (at) audio.currentTime = parseFloat(at);
+
+    video.play();
+
+    if (m === "on") {
+        audio.play().catch(function() {
+            document.body.addEventListener("click", function() {
+                audio.play();
+            }, { once: true });
+        });
+    } else {
+        audio.pause();
+    }
+
+    setInterval(function() {
+        localStorage.setItem("videoTime", video.currentTime);
+        localStorage.setItem("audioTime", audio.currentTime);
+    }, 1000);
+}
+
+window.addEventListener("DOMContentLoaded", function() {
+    showNickname();
+    applyMode();
+    continueMedia();
+});
+</script>
+
+<div class="footer">THIS IS A PROJECT 2025</div>
+
+</body>
+</html>
